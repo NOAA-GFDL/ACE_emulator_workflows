@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs and job output
+logs/
+*.log
+*.err
+slurm-*.out
+
+# Temporary files
+*.tmp
+*.temp
+temp_*/
+
+# Generated scientific data
+*.nc
+*.nc4
+*.zarr/
+*.tar
+
+# Local environments
+.venv/
+venv/
+envs/
+
+# Editor and operating-system files
+.DS_Store
+.vscode/
+.idea/
+env/ppan.env
+
+# Empty local placeholders
+/conda
+/miniforge
+/module
+config/ace/ppan_test.env

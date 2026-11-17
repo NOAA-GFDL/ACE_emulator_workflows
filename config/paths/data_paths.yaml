@@ -1,0 +1,9 @@
+# SPEAR DATA LOCATIONS
+
+regrid:
+  base_dir: "/work/unr/archive_08_25/regrid"
+  output_grid: "gaussian_grid_180_by_360/gaussian_grid_180_by_360_mosaic.nc"
+  ocean_grid: "SPEAR-grid-specs/ocean_mosaic.nc"
+  atmos_grid: "SPEAR-grid-specs/C96_mosaic.nc"
+  atmos_remap: "remap_files/remap_file_atmos.nc"
+  ocean_remap: "remap_files/remap_file_ocean.nc"

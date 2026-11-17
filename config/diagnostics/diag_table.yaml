@@ -1,0 +1,484 @@
+diag_files:
+- file_name: ocean_5daily_snap
+  time_units: days
+  unlimdim: time
+  is_ocean: true
+  freq: 5 days
+  varlist:
+  - module: ocean_model
+    var_name: zos
+    reduction: none
+    kind: r8
+  - module: ocean_model_z
+    var_name: thetao
+    reduction: none
+    kind: r4
+  - module: ocean_model_z
+    var_name: so
+    reduction: none
+    kind: r4
+  - module: ocean_model_z
+    var_name: uo
+    reduction: none
+    kind: r8
+  - module: ocean_model_z
+    var_name: vo
+    reduction: none
+    kind: r8
+  - module: ocean_model
+    var_name: tos
+    reduction: none
+    kind: r4
+- file_name: ice_5daily_snap
+  time_units: days
+  unlimdim: time
+  freq: 5 days
+  varlist:
+  - module: ice_model
+    var_name: HI
+    reduction: none
+    kind: r4
+  - module: ice_model
+    var_name: siconc
+    output_name: sea_ice_fraction
+    reduction: none
+    kind: r4
+- file_name: ice_6hourly_snap
+  time_units: hours
+  unlimdim: time
+  freq: 6 hours
+  varlist:
+  - module: ice_model
+    var_name: siconc
+    output_name: sea_ice_fraction
+    reduction: none
+    kind: r4
+- file_name: ocean_6hourly_snap
+  time_units: days
+  unlimdim: time
+  is_ocean: true
+  freq: 6 hours
+  varlist:
+  - module: ocean_model
+    var_name: tos
+    reduction: none
+    kind: r4
+- file_name: ocean_6hourly
+  time_units: days
+  unlimdim: time
+  is_ocean: true
+  freq: 6 hours
+  varlist:
+  - module: ocean_model
+    var_name: hfds
+    reduction: average
+    kind: r8
+- file_name: ocean_static
+  time_units: days
+  unlimdim: time
+  is_ocean: true
+  freq: -1 months
+  varlist:
+  - module: ocean_model
+    var_name: areacello
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: deptho
+    reduction: none
+    kind: r4
+      #  - module: ocean_model
+      #    var_name: hfgeou
+      #    reduction: none
+      #    kind: r4
+  - module: ocean_model
+    var_name: sftof
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: Coriolis
+    reduction: none
+    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolon
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolat
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolon_c
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolat_c
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolon_u
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolat_u
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolon_v
+      #    reduction: none
+      #    kind: r4
+      #  - module: ocean_model
+      #    var_name: geolat_v
+      #    reduction: none
+      #    kind: r4
+  - module: ocean_model
+    var_name: wet
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: wet_c
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: wet_u
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: wet_v
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: dxt
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: dyt
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: dxCu
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: dyCu
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: dxCv
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: dyCv
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: areacello_cu
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: areacello_cv
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: areacello_bu
+    reduction: none
+    kind: r4
+- file_name: fluxes_2d
+  time_units: hours
+  unlimdim: time
+  freq: 6 hours
+  varlist:
+    #  - module: dynamics
+    #    var_name: grid_latt
+    #    output_name: lat
+    #    reduction: none
+    #    kind: r4
+    #  - module: dynamics
+    #    var_name: grid_lont
+    #    output_name: lon
+    #    reduction: none
+    #    kind: r4
+    #  - module: dynamics
+    #    var_name: grid_lat
+    #    output_name: latb
+    #    reduction: none
+    #    kind: r4
+    #  - module: dynamics
+    #    var_name: grid_lon
+    #    output_name: lonb
+    #    reduction: none
+    #    kind: r4
+  - module: dynamics
+    var_name: area
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: bk
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: pk
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: oro
+    output_name: land_water_mask
+    reduction: none
+    kind: r4
+  - module: radiation
+    var_name: swdn_sfc
+    output_name: DSWRFsfc
+    reduction: average
+    kind: r4
+  - module: radiation
+    var_name: lwdn_sfc
+    output_name: DLWRFsfc
+    reduction: average
+    kind: r4
+  - module: radiation
+    var_name: swup_sfc
+    output_name: USWRFsfc
+    reduction: average
+    kind: r4
+  - module: radiation
+    var_name: lwup_sfc
+    output_name: ULWRFsfc
+    reduction: average
+    kind: r4
+  - module: radiation
+    var_name: swdn_toa
+    output_name: DSWRFtoa
+    reduction: average
+    kind: r4
+  - module: radiation
+    var_name: swup_toa
+    output_name: USWRFtoa
+    reduction: average
+    kind: r4
+  - module: radiation
+    var_name: olr
+    output_name: ULWRFtoa
+    reduction: average
+    kind: r4
+  - module: flux
+    var_name: evap
+    output_name: surface_evaporation_rate
+    reduction: average
+    kind: r4
+  - module: flux
+    var_name: shflx
+    output_name: SHTFLsfc
+    reduction: average
+    kind: r4
+  - module: flux
+    var_name: tau_x
+    output_name: eastward_surface_wind_stress
+    reduction: average
+    kind: r4
+  - module: flux
+    var_name: tau_y
+    output_name: northward_surface_wind_stress
+    reduction: average
+    kind: r4
+  - module: moist
+    var_name: precip
+    output_name: PRATEsfc
+    reduction: average
+    kind: r4
+  - module: moist
+    var_name: snow_tot
+    output_name: total_frozen_precipitation_rate
+    reduction: average
+    kind: r4
+  - module: dynamics
+    var_name: te
+    output_name: total_energy
+    reduction: none
+    kind: r4
+- file_name: full_state
+  time_units: hours
+  unlimdim: time
+  freq: 6 hours
+  varlist:
+    #  - module: dynamics
+    #    var_name: grid_latt
+    #    output_name: lat
+    #    reduction: none
+    #    kind: r4
+    #  - module: dynamics
+    #    var_name: grid_lont
+    #    output_name: lon
+    #    reduction: none
+    #    kind: r4
+    #  - module: dynamics
+    #    var_name: grid_lat
+    #    output_name: latb
+    #    reduction: none
+    #    kind: r4
+    #  - module: dynamics
+    #    var_name: grid_lon
+    #    output_name: lonb
+    #    reduction: none
+    #    kind: r4
+  - module: dynamics
+    var_name: area
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: bk
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: pk
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: oro
+    output_name: land_water_mask
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: temp
+    output_name: air_temperature
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: sphum
+    output_name: specific_humidity
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: ucomp
+    output_name: eastward_wind
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: vcomp
+    output_name: northward_wind
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: liq_wat
+    output_name: cloud_water_mixing_ratio
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: ice_wat
+    output_name: cloud_ice_mixing_ratio
+    reduction: none
+    kind: r4
+  - module: flux
+    var_name: t_surf
+    output_name: surface_temperature
+    reduction: none
+    kind: r4
+  - module: flux
+    var_name: t_ref
+    output_name: air_temperature_at_two_meters
+    reduction: none
+    kind: r4
+  - module: flux
+    var_name: q_ref
+    output_name: specific_humidity_at_two_meters
+    reduction: none
+    kind: r4
+  - module: flux
+    var_name: u_ref
+    output_name: eastward_wind_at_ten_meters
+    reduction: none
+    kind: r4
+  - module: flux
+    var_name: v_ref
+    output_name: northward_wind_at_ten_meters
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: zsurf
+    output_name: HGTsfc
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: ps
+    output_name: PRESsfc
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: slp
+    output_name: PRMSL
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: z500
+    output_name: h500
+    reduction: none
+    kind: r4
+  - module: dynamics
+    var_name: t850
+    output_name: TMP850
+    reduction: none
+    kind: r4
+      #- file_name: scalar
+      #  time_units: hours
+      #  unlimdim: time
+      #  freq: 6 hours
+      #  varlist:
+      #  - module: radiation
+      #    var_name: rrvco2
+      #    output_name: carbon_dioxide
+      #    reduction: average
+      #    kind: r4
+- file_name: land_static
+  time_units: days
+  unlimdim: time
+  freq: -1 months
+  varlist:
+  - module: land
+    var_name: area_land
+    output_name: land_area
+    reduction: none
+    kind: r4
+  - module: land
+    var_name: area_lake
+    output_name: lake_area
+    reduction: none
+    kind: r4
+  - module: land
+    var_name: area_soil
+    output_name: soil_area
+    reduction: none
+    kind: r4
+  - module: land
+    var_name: land_frac
+    output_name: land_fraction
+    reduction: none
+    kind: r4
+  - module: land
+    var_name: area_glac
+    output_name: glac_area
+    reduction: none
+    kind: r4
+      #  - module: land
+      #    var_name: geolon_t
+      #    reduction: none
+      #    kind: r8
+      #  - module: land
+      #    var_name: geolat_t
+      #    reduction: none
+      #    kind: r8
+      #  - module: land
+      #    var_name: dummy_lon
+      #    reduction: none
+      #    kind: r8
+      #  - module: land
+      #    var_name: dummy_lat
+      #    reduction: none
+      #    kind: r8
+- file_name: land_static_sg
+  time_units: days
+  unlimdim: time
+  freq: -1 months
+  varlist:
+  - module: land_sg
+    var_name: cell_area
+    reduction: none
+    kind: r4
