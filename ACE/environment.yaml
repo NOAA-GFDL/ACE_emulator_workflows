@@ -1,0 +1,16 @@
+name: ace-emulator-env-h100
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - dask
+  - xarray
+  - zarr
+  - netcdf4
+  - pip
+  - pip:
+      - torch
+      - torchvision
+      - torchaudio
+      - -e ./ace

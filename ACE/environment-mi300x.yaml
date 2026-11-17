@@ -1,0 +1,17 @@
+name: ace-emulator-env-mi300x
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - dask
+  - xarray
+  - zarr
+  - netcdf4
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/rocm6.2
+      - torch==2.5.1+rocm6.2
+      - torchvision==0.20.1+rocm6.2
+      - torchaudio==2.5.1+rocm6.2
+      - -e ./ace
