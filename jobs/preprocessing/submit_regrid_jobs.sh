@@ -12,16 +12,17 @@
 #SBATCH --mail-user=uriel.ramirez@noaa.gov
 #SBATCH --array=0-0%30
 
-############SBATCH
-module load conda
-conda activate /nbhome/Christopher.Mello/conda/envs/SPEAR-PP
-PROJECT_ROOT="$HOME/SPEAR_DATA_PROCESSING_organized"
+PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/SPEAR_DATA_PROCESSING_organized}"
 cd "$PROJECT_ROOT" || exit 1
+
+source "$PROJECT_ROOT/env/ppan.env"
+
+module load "$CONDA_MODULE"
+conda activate "$CONDA_ENV"
 
 YEAR=${1:?Usage: sbatch <script> YEAR}
 
-
-BASE_DIR="/ptmp/Christopher.Mello/ssp585_test"
+BASE_DIR="$SPEAR_FINAL_DIR"
 CURRENT_YEAR=$((${YEAR} + SLURM_ARRAY_TASK_ID))
 TARGET_YEAR="${CURRENT_YEAR}0101"
 

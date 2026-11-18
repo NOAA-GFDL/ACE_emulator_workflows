@@ -11,44 +11,65 @@
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=uriel.ramirez@noaa.gov
 
-set -e
+set -euo pipefail
 
-# Configuration variables
-################################
-source "../config/config_analysis.sh"
+# Project paths
+# Project and shared PPAN configuration
+PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/SPEAR_DATA_PROCESSING_organized}"
+cd "$PROJECT_ROOT"
 
-mkdir -p ${STATS_OUT}
-cd ${STATS_OUT}
+source "${PROJECT_ROOT}/env/ppan.env"
+source "${PROJECT_ROOT}/config/ace/stats.env"
 
-# Get statistics on the atmosphere file
-################################
-cat <<EOF > "spear_atmos_config.yaml"
-data_output_directory: "${DATA_DIR}/merged"
+
+# Load the shared software environment
+module load "${CONDA_MODULE}"
+conda activate "${CONDA_ENV}"
+
+
+# Statistics program
+GET_STATS="${ACE_REPO_DIR}/ace/scripts/data_process/get_stats.py"
+
+# Confirm paths
+test -f "${GET_STATS}"
+test -d "${SPEAR_FINAL_DIR}/${ATM_FILE}.zarr"
+test -d "${SPEAR_FINAL_DIR}/${OCN_FILE}.zarr"
+
+mkdir -p "${PROJECT_ROOT}/logs"
+mkdir -p "${STATS_OUT}"
+
+# Generate atmosphere configuration
+cat > "${STATS_OUT}/spear_atmos_config.yaml" <<YAML
+data_output_directory: "${SPEAR_FINAL_DIR}"
 
 runs:
   "${ATM_FILE}": "atmos_3d"
 
 stats:
-  output_directory: "${STATS_OUT}"
+  output_directory: "${STATS_OUT}/atmos"
   data_type: CM4
-  start_date: "${TRAIN_START}T00:00:00"
-  end_date: "${TRAIN_END}T00:00:00"
-EOF
-python ${ACE_REPO_DIR}/scripts/data_process/get_stats.py spear_atmos_config.yaml 0
+  start_date: "${START_DATE}T00:00:00"
+  end_date: "${END_DATE}T00:00:00"
+YAML
 
-# Get statistics on the ocean file
-################################
-cat <<EOF > "spear_ocean_config.yaml"
-data_output_directory: "${DATA_DIR}/merged"
+# Generate ocean configuration
+cat > "${STATS_OUT}/spear_ocean_config.yaml" <<YAML
+data_output_directory: "${SPEAR_FINAL_DIR}"
 
 runs:
   "${OCN_FILE}": "ocean_3d"
 
 stats:
-  output_directory: "${STATS_OUT}"
+  output_directory: "${STATS_OUT}/ocean"
   data_type: CM4
-  start_date: "${TRAIN_START}T00:00:00"
-  end_date: "${TRAIN_END}T00:00:00"
+  start_date: "${START_DATE}T00:00:00"
+  end_date: "${END_DATE}T00:00:00"
+YAML
 
-EOF
-python ${ACE_REPO_DIR}/scripts/data_process/get_stats.py spear_ocean_config.yaml 0
+# Compute atmosphere statistics
+python "${GET_STATS}" "${STATS_OUT}/spear_atmos_config.yaml" 0
+
+# Compute ocean statistics
+python "${GET_STATS}" "${STATS_OUT}/spear_ocean_config.yaml" 0
+
+echo "Atmosphere and ocean statistics completed."
