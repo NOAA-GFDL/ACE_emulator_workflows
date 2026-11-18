@@ -31,9 +31,19 @@ fluxes_2d:
     eastward_surface_wind_stress:
       subsample: True
       rename: tauuo
+      duplicate_name: eastward_surface_wind_stress
     northward_surface_wind_stress:
       subsample: True
       rename: tauvo
+      duplicate_name: northward_surface_wind_stress
+    DLWRFsfc:
+      subsample: True
+    DSWRFsfc:
+      subsample: True
+    ULWRFsfc:
+      subsample: True
+    USWRFsfc:
+      subsample: True
     surface_evaporation_rate:
       rename: hflso
       derive:
@@ -45,9 +55,19 @@ fluxes_2d:
     SHTFLsfc:
       subsample: True
       rename: hfsso
+      duplicate_name: SHTFLsfc
     PRATEsfc:
       subsample: True
       rename: prlq
+      duplicate_name: PRATEsfc
+    surface_evaporation_rate:
+      subsample: True
+      rename: LHTFLsfc
+      derive:
+        rename: LHTFLsfc
+        scale_factor: 2.5e-6
+        long_name: "Latent Heat Flux at the surface"
+        units: "W/m^2"
 
 ocean_6hourly:
   2d:

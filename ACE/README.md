@@ -1,11 +1,14 @@
 # GFDL Emulator Workflows
 
-## Installing
-This repository uses Conda to manage Python dependencies, including the Ai2 Climate Emulator (`fme`) and data processing tools for netcdf output (xarray, dask, zarr). 
+## 1. Installing
+
+This repository uses Conda to manage Python dependencies, including the Ai2 Climate Emulator (`fme`) and data processing tools for netcdf output (xarray, dask, zarr).
 
 Because PyTorch requires different builds depending on the GPU architecture, we maintain separate environment files for NVIDIA and AMD hardware.
+
 ### For NVIDIA H100 (CUDA)
-This uses the default environment.yaml which pulls the standard PyPI build of PyTorch
+
+This uses the default `environment.yaml` which pulls the standard PyPI build of PyTorch.
 
 ```bash
 conda env create -f environment.yaml
@@ -13,54 +16,89 @@ conda activate ace-emulator-env-h100
 ```
 
 ### For AMD MI-300X (ROCm)
-This uses environment-mi300x.yaml to pull the hardware-specific ROCm PyTorch wheels before installing the emulator.
+
+This uses `environment-mi300x.yaml` to pull the hardware-specific ROCm PyTorch wheels before installing the emulator.
+
 ```bash
 conda env create -f environment-mi300x.yaml
 conda activate ace-emulator-env-mi300x
 ```
 
+---
 
+## 2. ACE Emulator Workflow
 
+The ACE workflow is organized into two main stages:
 
-## ACE Emulator Workflow
+1. **Preparation:** Preparing and processing the data used by the emulator, including statistics generation.
+2. **Training:** Setting up and running the emulator training workflow.
 
-The `ACE/` directory contains the GFDL Emulator Workflows used for emulator
-training and related data-processing tasks.
+### 2.1. Data Preparation
 
-### Directory organization
+The preparation stage contains scripts and configuration files used to prepare the SPEAR data for emulator workflows.
 
-- `ACE/config/`: Configuration files for the emulator and data processing.
-- `ACE/prepare/`: Scripts for preparing and merging training data.
-- `ACE/training/`: Scripts for creating training configurations and submitting
-  training jobs.
-- `ACE/environment.yaml`: Conda environment for NVIDIA H100.
-- `ACE/environment-mi300x.yaml`: Conda environment for AMD MI300X.
-- `ACE/environment-aurora.sh`: Environment setup for Aurora.
+Relevant locations:
 
-### Installing the ACE environment
+- `config/`: Configuration files for data processing.
+- `prepare/`: Scripts for preparing and processing data.
+
+#### Statistics Generation
+
+For the current SPEAR/ACE testing on PPAN, statistics generation has been successfully tested using the `SPEAR-PP` Conda environment.
+
+The configuration used for this testing is maintained in:
+
+- `../env/ppan.env`: Project-level PPAN environment configuration.
+- `../config/ace/stats.env`: ACE statistics-specific configuration.
+
+The statistics job is submitted from the main project directory:
+
+```bash
+sbatch ACE/prepare/submit-get-stats.sh
+```
+
+This documents the environment configuration successfully tested for the current workflow. It does not prescribe a required Conda environment for all PPAN runs.
+
+### 2.2. Emulator Training
+
+The training stage is maintained separately from data preparation. It contains the scripts and configuration files used to configure and submit emulator training jobs.
+
+Relevant locations:
+
+- `training/`: Scripts for creating training configurations and submitting training jobs.
+- `environment.yaml`: Conda environment for NVIDIA H100.
+- `environment-mi300x.yaml`: Conda environment for AMD MI300X.
+- `environment-aurora.sh`: Environment setup for Aurora.
+
+#### Installing the ACE Training Environment
 
 For NVIDIA H100:
 
-    cd ACE
-    conda env create -f environment.yaml
-    conda activate ace-emulator-env-h100
+```bash
+cd ACE
+conda env create -f environment.yaml
+conda activate ace-emulator-env-h100
+```
 
 For AMD MI300X:
 
-    cd ACE
-    conda env create -f environment-mi300x.yaml
-    conda activate ace-emulator-env-mi300x
+```bash
+cd ACE
+conda env create -f environment-mi300x.yaml
+conda activate ace-emulator-env-mi300x
+```
 
 See `ACE/README.md` for the detailed installation instructions.
 
-## Combined Workflow
+Training setup and workflow details will be expanded as training testing begins.
+
+---
+
+## 3. Combined Workflow
 
 This repository brings together two related parts of the emulator workflow:
 
-1. **SPEAR data processing:** Prepares SPEAR atmospheric and ocean data,
-   including regridding, merging, and generation of initial conditions.
-2. **ACE emulator workflow:** Provides the configuration, data preparation,
-   and training scripts used for the emulator.
+1. **SPEAR data processing:** Prepares SPEAR atmospheric and ocean data, including regridding, merging, and generation of initial conditions.
+2. **ACE emulator workflow:** Provides the data preparation, statistics generation, configuration, and training scripts used for the emulator.
 
-The SPEAR data-processing workflow is documented above. ACE-specific scripts
-and configuration files are maintained under `ACE/`.
+The SPEAR data-processing workflow is documented in the main project README. ACE-specific preparation and training scripts and configuration files are maintained under `ACE/`.
