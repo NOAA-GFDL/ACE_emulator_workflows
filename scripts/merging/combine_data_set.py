@@ -18,16 +18,25 @@ def clean_file(args):
     # 1. Load entirely into RAM. This breaks the Dask graph and prevents KeyErrors!
     ds = xr.open_dataset(file, engine="zarr").load()
 
-    # 2. Drop leap days instantly in memory
+
+    # 2. Drop leap days for atmospheric data
     if data_type == "atmos":
         ds = ds.sel(time=~((ds.time.dt.month == 2) & (ds.time.dt.day == 29)))
 
-    # 4. Generate perfect timeline
-    start_time = str(ds.time.values[0])[:19]
-    ds = ds.assign_coords(time=xr.date_range(
-        start=start_time, periods=ds.sizes['time'], freq=freq,
-        calendar='noleap', use_cftime=True
-    ))
+    # 3. Convert Julian calendar to no-leap only when necessary
+    calendar = ds.time.encoding.get("calendar")
+    if calendar is None:
+        calendar = ds.time.attrs.get("calendar_type", ds.time.dt.calendar)
+
+    calendar = str(calendar).lower()
+
+    if calendar not in ("noleap", "365_day"):
+        start_time = str(ds.time.values[0])[:19]
+        ds = ds.assign_coords(time=xr.date_range(
+            start=start_time, periods=ds.sizes['time'], freq=freq,
+            calendar='noleap', use_cftime=True
+        ))
+
 
     # 5. Strip old encodings
     for var in ds.variables:
@@ -72,7 +81,15 @@ def process_all(data_dir, data_type, chunk_size, freq, cores, ensemble_label):
     print("Phase 2: Stitching clean files into final dataset...")
 
     # Read the uniform files and combine them.
-    final_ds = xr.open_mfdataset(clean_files, engine="zarr", combine="nested", concat_dim="time")
+    final_ds = xr.open_mfdataset(
+        clean_files,
+        engine="zarr",
+        combine="nested",
+        concat_dim="time",
+        data_vars="minimal",
+        coords="minimal",
+        compat="override",
+    )
 
     # Clear encodings again just to be safe
     for var in final_ds.variables:
