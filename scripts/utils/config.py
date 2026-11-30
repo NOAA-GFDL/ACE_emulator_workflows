@@ -42,8 +42,8 @@ ENV_SETTINGS = load_env_file(ENV_FILE)
 FREGRID = ENV_SETTINGS.get("FREGRID")
 
 
-# Load data paths
-DATA_PATHS_FILE = PROJECT_ROOT / "config" / "paths" / "data_paths.yaml"
+# Load machine-specific data paths
+DATA_PATHS_FILE = PROJECT_ROOT / "config" / "paths" / f"{ENVIRONMENT}.yaml"
 
 with open(DATA_PATHS_FILE, "r") as file:
     DATA_PATHS = yaml.safe_load(file)
