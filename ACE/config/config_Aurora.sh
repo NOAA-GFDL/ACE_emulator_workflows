@@ -1,9 +1,10 @@
-# Load the modules and source the environment
+# Load Aurora Intel Frameworks and this project's ACE environment
 module load frameworks
-source /home/urielramirez/.venvs/ace_aurora/bin/activate
+VENV_DIR="${HOME}/.venvs/ace_aurora"
+source "${VENV_DIR}/bin/activate"
 
 WORKFLOW_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ACE_REPO_DIR="${WORKFLOW_ROOT}/../ace"
+ACE_REPO_DIR="$(cd "${WORKFLOW_ROOT}/../ace" && pwd)"
 
 # Number of epochs to run at a time
 NEPOCHS=1
@@ -33,13 +34,13 @@ export WANDB_MODE=offline
 # NOTE: wandb_dir_in_experiment_dir needs to be set to True or it will write it out
 # into the tmp/ directory
 export WANDB_DIR="${WORKING_DIR}"
-WAND_USERNAME="uramirez8707-"
+WAND_USERNAME=""
 
-# Ensure venv Python and packages are prioritized across all child processes
-export VENV_DIR="/home/urielramirez/.venvs/ace_aurora"
-export ACE_REPO_DIR="/home/urielramirez/GFDL_emulator_workflows/ace"
-export PATH="$VENV_DIR/bin:$PATH"
-export PYTHONPATH="$ACE_REPO_DIR:$VENV_DIR/lib/python3.12/site-packages:$PYTHONPATH"
+# Prioritize this project's environment and ACE source for child processes
+export VENV_DIR="${HOME}/.venvs/ace_aurora"
+export ACE_REPO_DIR="$(cd "${WORKFLOW_ROOT}/../ace" && pwd)"
+export PATH="${VENV_DIR}/bin:${PATH}"
+export PYTHONPATH="${ACE_REPO_DIR}:${VENV_DIR}/lib/python3.12/site-packages${PYTHONPATH:+:${PYTHONPATH}}"
 
 # ALCF Network Proxies (for WandB and git)
 export http_proxy="http://proxy.alcf.anl.gov:3128"

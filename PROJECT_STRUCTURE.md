@@ -26,22 +26,35 @@ submission scripts, documentation, and generated scientific outputs.
 
 ## ACE Emulator Workflow
 
-The `ACE/` directory contains ACE-specific configuration, data
-preparation, environment definitions, and training scripts.
+The `ACE/` directory contains the ACE source code and the project-specific
+environment, configuration, and training workflow. ACE is included directly
+in this repository under `ACE/ace` (not as a Git submodule).
 
     ACE/
-    config/
-    prepare/
-    training/
-    environment.yaml
-    environment-mi300x.yaml
-    environment-aurora.sh
-    README.md
+    ├── ace/                     # ACE/FME source code
+    ├── config/
+    │   └── config_Aurora.sh     # Aurora training configuration
+    ├── training/
+    │   ├── create_yaml_config.sh
+    │   ├── submit-training-intel.sh
+    │   ├── submit-training-h100.sh
+    │   ├── submit-training-mi300x.sh
+    │   ├── sbatch-wandb-sync.sh
+    │   └── logs/                # Generated job logs; ignored by Git
+    └── environment-aurora.sh    # Aurora environment setup
 
-- `ACE/config/`: ACE workflow and variable configuration.
-- `ACE/prepare/`: Data preparation, merging, and statistics scripts.
-- `ACE/training/`: Training configuration and job-submission scripts.
-- `ACE/README.md`: ACE environment installation and workflow instructions.
+- `ACE/ace/`: ACE source code, tracked in this repository.
+- `ACE/config/`: ACE training configuration, including Aurora-specific paths
+  and runtime settings.
+- `ACE/training/`: YAML generation and hardware-specific job-submission scripts.
+- `ACE/training/logs/`: Scheduler logs; generated files are not committed.
+- `ACE/environment-aurora.sh`: Creates and verifies the Aurora Python
+  environment using the installed Intel Frameworks stack.
+
+The current Aurora workflow uses Uriel Ramirez's preprocessed SPEAR_LO
+datasets, statistics, and pretrained checkpoints from the shared Flare
+workspace. Training outputs are written to the project user's Flare workspace,
+not to the Git repository. Preprocessing is not part of this training run.
 
 ## SPEAR Configuration
 

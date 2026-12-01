@@ -1,12 +1,11 @@
-#!/bin/bash
+#!/bin/bash -l
 #PBS -A S2S-AI
 #PBS -q capacity
 #PBS -l select=1
 #PBS -l walltime=06:00:00
 #PBS -l filesystems=home:flare
 #PBS -N SamudrACE_training_SPEAR-01-intel
-#PBS -m bea
-#PBS -M uriel.ramirez@noaa.gov
+#PBS -m n
 #PBS -o logs/
 #PBS -j oe
 
@@ -19,8 +18,12 @@ echo $JOB_CONFIG_DIR
 JOB_LABEL="SamudrACE_training-SPEAR-01-intel"
 
 # Directory where all the output is at
-BASE_DIR=/flare/S2S-AI/Uriel.Ramirez/ACE_TRAINING_JOBS/Output
-WORKING_DIR="${BASE_DIR}/${JOB_LABEL}"
+# Shared pretrained checkpoints (Uriel’s Flare directory)
+BASE_DIR="/flare/S2S-AI/Uriel.Ramirez/ACE_TRAINING_JOBS/Output"
+
+# Your training output directory
+WORKING_DIR_BASE="/flare/S2S-AI/chrismellorex1/ACE_TRAINING_JOBS/Output"
+WORKING_DIR="${WORKING_DIR_BASE}/${JOB_LABEL}"
 
 # Configuration variables + load the environment
 ################################
@@ -46,9 +49,11 @@ for ((i=1; i<=NEPOCHS; i++)); do
             --master_port=$RANDOM_PORT \
             -m fme.coupled.train config.yaml
 
-    if [ -d "$WANDB_DATA_DIR" ]; then
+    if [ "${WANDB_MODE:-}" != "offline" ] && [ -d "$WANDB_DATA_DIR" ]; then
         echo "Syncing WandB logs..."
         wandb sync "$WANDB_DATA_DIR"
+    else
+        echo "WandB is offline; logs remain in the experiment directory."
     fi
 
     echo "=== Finished Epoch $i ==="

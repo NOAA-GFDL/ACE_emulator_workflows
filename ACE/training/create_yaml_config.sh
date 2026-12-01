@@ -31,6 +31,11 @@ echo "OCN_FILE" "${OCN_FILE}"
 echo "ATM_FILE" "${ATM_FILE}"
 echo ""
 
+WANDB_ENTITY_CONFIG=""
+if [[ -n "${WAND_USERNAME}" ]]; then
+    WANDB_ENTITY_CONFIG="  entity: ${WAND_USERNAME}"
+fi
+
 cat <<EOF > "config.yaml"
 experiment_dir: ${WORKING_DIR}
 save_checkpoint: true
@@ -44,7 +49,7 @@ logging:
   log_to_wandb: true
   log_to_file: true
   project: ${RUN_NAME}
-  entity: ${WAND_USERNAME}
+${WANDB_ENTITY_CONFIG}
   wandb_dir_in_experiment_dir: true
 train_loader:
   batch_size: 12
