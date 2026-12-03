@@ -33,11 +33,7 @@ mkdir -p "${WORKING_DIR}"
 cd "${WORKING_DIR}"
 
 # Create the configuration file to work from
-$JOB_CONFIG_DIR/create_yaml_config.sh \
-       $BASE_DIR $WORKING_DIR $DATA_DIR $STATS_DIR \
-       $TRAIN_START $TRAIN_END $VALIDATION_START $VALIDATION_END \
-       $JOB_LABEL $WAND_USERNAME $OCN_FILE $ATM_FILE
-
+"$JOB_CONFIG_DIR/create_yaml_config.sh" "$BASE_DIR" "$WORKING_DIR" "$DATA_DIR" "$STATS_DIR" "$TRAIN_START" "$TRAIN_END" "$VALIDATION_START" "$VALIDATION_END" "$JOB_LABEL" "$WAND_USERNAME" "$OCN_FILE" "$ATM_FILE"
 echo "Finished creating the yaml_config to ${WORKING_DIR}"
 
 for ((i=1; i<=NEPOCHS; i++)); do
