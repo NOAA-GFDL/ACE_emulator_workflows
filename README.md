@@ -9,6 +9,7 @@ The project is organized into two connected components:
 
 ## Project organization
 
+```text
 .
 ├── ACE/                    # ACE emulator preparation and training
 ├── config/                 # Shared and platform-specific configuration
@@ -21,6 +22,7 @@ The project is organized into two connected components:
 ├── PROJECT_STRUCTURE.md   # Detailed project organization
 ├── README.md               # Main project documentation
 └── run.sh                  # Main workflow entry point
+```
 
 For a detailed description of the directory structure, see `PROJECT_STRUCTURE.md`.
 
@@ -66,7 +68,9 @@ Preparation scripts are maintained under `ACE/prepare/`.
 
 The statistics submission script is:
 
+```bash
 sbatch ACE/prepare/submit-get-stats.sh
+```
 
 Submit this command from the project root directory.
 
@@ -113,7 +117,9 @@ The ACE Python virtual environment is stored in the user's home directory. It is
 
 Aurora-specific training configuration is maintained in:
 
+```text
 config/platforms/aurora.sh
+```
 
 This configuration file handles:
 
@@ -129,11 +135,15 @@ This configuration file handles:
 
 The ACE virtual environment is activated from:
 
+```text
 ~/.venvs/ace_aurora
+```
 
 The ACE source code is located in:
 
+```text
 ACE/ace/
+```
 
 The configuration file determines the repository root relative to its own location, so the ACE source path does not depend on the directory from which the configuration is sourced.
 
@@ -141,8 +151,10 @@ The configuration file determines the repository root relative to its own locati
 
 Before submitting a job, review:
 
+```text
 config/platforms/aurora.sh
 ACE/training/submit-training-intel.sh
+```
 
 In particular, verify:
 
@@ -161,19 +173,25 @@ These paths must correspond to accessible Aurora project storage locations.
 
 From the repository directory:
 
+```bash
 cd ~/ACE_emulator_workflows/ACE/training
+```
 
 **5. Submit the training job**
 
 Submit the Intel training job using PBS:
 
+```bash
 qsub submit-training-intel.sh
+```
 
 PBS will return a job ID when the submission is accepted.
 
 For example:
 
+```text
 9157769.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov
+```
 
 The returned job ID should be used to monitor the submission.
 
@@ -181,7 +199,9 @@ The returned job ID should be used to monitor the submission.
 
 Check the job status:
 
+```bash
 qstat JOB_ID
+```
 
 Replace `JOB_ID` with the ID returned by `qsub`.
 
@@ -192,7 +212,9 @@ Common PBS job states include:
 
 For more detailed job information:
 
+```bash
 qstat -f JOB_ID
+```
 
 If the job is no longer listed by `qstat`, inspect the job output and error logs to determine whether it completed successfully or failed.
 
@@ -231,6 +253,7 @@ Configuration files are organized under the project-level `config/` directory, t
 
 The shared project configuration includes:
 
+```text
 config/
 ├── platforms/
 │   └── aurora.sh
@@ -240,6 +263,7 @@ config/
 ├── diagnostics/
 ├── paths/
 └── variables/
+```
 
 These configuration directories contain:
 
@@ -252,19 +276,27 @@ These configuration directories contain:
 
 The shared PPAN configuration is maintained in:
 
+```text
 env/ppan.env
+```
 
 ACE statistics settings are maintained separately in:
 
+```text
 config/ace/stats.env
+```
 
 Aurora Intel training configuration is maintained in:
 
+```text
 config/platforms/aurora.sh
+```
 
 Additional ACE-specific configuration files are maintained in:
 
+```text
 ACE/config/
+```
 
 Machine-specific paths and environment settings should be kept separate from reusable project configuration whenever practical. Avoid hardcoding paths or software settings into reusable scripts when they can be maintained in configuration files.
 
@@ -286,7 +318,9 @@ Refer to `ACE/README.md` for ACE installation instructions.
 
 The Aurora Intel training workflow uses a Python virtual environment located in the user's home directory:
 
+```text
 ~/.venvs/ace_aurora
+```
 
 The Aurora platform configuration activates this environment automatically when the training submission script sources `config/platforms/aurora.sh`.
 
