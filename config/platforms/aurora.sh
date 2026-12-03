@@ -3,8 +3,9 @@ module load frameworks
 VENV_DIR="${HOME}/.venvs/ace_aurora"
 source "${VENV_DIR}/bin/activate"
 
-WORKFLOW_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ACE_REPO_DIR="$(cd "${WORKFLOW_ROOT}/../ace" && pwd)"
+
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ACE_REPO_DIR="${PROJECT_ROOT}/ACE/ace"
 
 # Number of epochs to run at a time
 NEPOCHS=1
@@ -38,7 +39,8 @@ WAND_USERNAME=""
 
 # Prioritize this project's environment and ACE source for child processes
 export VENV_DIR="${HOME}/.venvs/ace_aurora"
-export ACE_REPO_DIR="$(cd "${WORKFLOW_ROOT}/../ace" && pwd)"
+export ACE_REPO_DIR="${PROJECT_ROOT}/ACE/ace"
+
 export PATH="${VENV_DIR}/bin:${PATH}"
 export PYTHONPATH="${ACE_REPO_DIR}:${VENV_DIR}/lib/python3.12/site-packages${PYTHONPATH:+:${PYTHONPATH}}"
 

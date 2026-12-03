@@ -27,7 +27,8 @@ WORKING_DIR="${WORKING_DIR_BASE}/${JOB_LABEL}"
 
 # Configuration variables + load the environment
 ################################
-source "../config/config_Aurora.sh"
+source "../../config/platforms/aurora.sh"
+
 
 mkdir -p "${WORKING_DIR}"
 cd "${WORKING_DIR}"
