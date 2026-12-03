@@ -15,7 +15,7 @@ set -euo pipefail
 
 # Project paths
 # Project and shared PPAN configuration
-PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/SPEAR_DATA_PROCESSING_organized}"
+PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/ACE_emulator_workflows}"
 cd "$PROJECT_ROOT"
 
 source "${PROJECT_ROOT}/env/ppan.env"

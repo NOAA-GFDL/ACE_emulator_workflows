@@ -12,7 +12,7 @@
 #SBATCH --mail-user=uriel.ramirez@noaa.gov
 #SBATCH --array=0-0%30
 
-PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/SPEAR_DATA_PROCESSING_organized}"
+PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/ACE_emulator_workflows}"
 cd "$PROJECT_ROOT" || exit 1
 
 source "$PROJECT_ROOT/env/ppan.env"

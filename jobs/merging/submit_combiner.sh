@@ -17,7 +17,7 @@ set -Eeuo pipefail
 # Project configuration
 # --------------------------------------------------
 
-PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/SPEAR_DATA_PROCESSING_organized}"
+PROJECT_ROOT="${SLURM_SUBMIT_DIR:-$HOME/ACE_emulator_workflows}"
 
 if [[ ! -d "$PROJECT_ROOT" ]]; then
     echo "ERROR: Project directory not found: $PROJECT_ROOT"
