@@ -1,5 +1,27 @@
 # GFDL Emulator Workflows
 
+
+
+## ACE Source Code
+
+The ACE emulator source code is maintained as a Git submodule at
+`ACE/ace`, pointing to https://github.com/ai2cm/ace.git.
+
+When cloning this repository, initialize the submodule with:
+
+```bash
+git clone --recurse-submodules git@github.com:NOAA-GFDL/ACE_emulator_workflows.git
+```
+
+For an existing clone:
+
+```bash
+git submodule update --init --recursive
+```
+
+The parent repository tracks a specific ACE commit so that tested
+versions can be reproduced.
+
 ## 1. Installing
 
 This repository uses Conda to manage Python dependencies, including the Ai2 Climate Emulator (`fme`) and data processing tools for netcdf output (xarray, dask, zarr).

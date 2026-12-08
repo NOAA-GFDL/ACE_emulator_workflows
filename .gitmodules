@@ -1,0 +1,3 @@
+[submodule "ACE/ace"]
+	path = ACE/ace
+	url = https://github.com/ai2cm/ace.git
