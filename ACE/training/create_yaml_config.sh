@@ -53,7 +53,7 @@ ${WANDB_ENTITY_CONFIG}
   wandb_dir_in_experiment_dir: true
 train_loader:
   batch_size: 12
-  num_data_workers: 1
+  num_data_workers: 2
   prefetch_factor: 1
   dataset:
     ocean:
@@ -75,7 +75,7 @@ train_loader:
 validation:
   loader:
     batch_size: 12
-    num_data_workers: 1
+    num_data_workers: 2
     prefetch_factor: 1
     dataset:
       ocean:

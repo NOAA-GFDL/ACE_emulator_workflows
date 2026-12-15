@@ -10,6 +10,7 @@ logs/
 slurm-*.out
 
 # Temporary files
+*.bak
 *.tmp
 *.temp
 temp_*/
